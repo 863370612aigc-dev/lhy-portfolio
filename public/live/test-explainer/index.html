@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>测试科普页</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0e0e12; color: #f4f1ea;
+        font-family: system-ui, sans-serif; display: grid; place-items: center; }
+      .wrap { text-align: center; }
+      button { margin-top: 18px; padding: 10px 22px; border-radius: 999px;
+        border: 1px solid #e0a458; background: transparent; color: #e0a458;
+        font-size: 15px; cursor: pointer; }
+      #n { font-size: 64px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="n">0</div>
+      <div style="color:#a5a19a;font-size:13px">这是在 iframe 里真实运行的页面</div>
+      <button id="b">点我 +1</button>
+    </div>
+    <script>
+      let n = 0;
+      const el = document.getElementById("n");
+      document.getElementById("b").addEventListener("click", () => {
+        el.textContent = ++n;
+        // 顺带验证 sandbox 是否允许 localStorage
+        try { localStorage.setItem("probe", String(n)); } catch (e) { el.textContent = "localStorage 被拦"; }
+      });
+    </script>
+  </body>
+</html>

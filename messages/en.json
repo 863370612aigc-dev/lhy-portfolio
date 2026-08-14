@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Bruce Li — Independent Developer, Any Form Factor",
+    "shortTitle": "Bruce Li",
+    "description": "Extensions, mini programs, mobile apps, workbenches, workflows — one person, 17 shipped products."
+  },
+  "nav": {
+    "work": "Work",
+    "system": "How I Ship",
+    "about": "About",
+    "toggleLanguage": "中文"
+  },
+  "home": {
+    "eyebrow": "Independent · Every Form Factor",
+    "headlineA": "One person",
+    "headlineB": "Seventeen products",
+    "lead": "Browser extensions, WeChat mini programs, Android apps, corporate sites, creative workbenches, automation pipelines — different shapes, one standard: it actually works.",
+    "viewWork": "See the work",
+    "viewSystem": "How it gets done",
+    "matrixEyebrow": "Form factors",
+    "matrixTitle": "Nine shapes, one delivery standard",
+    "matrixLead": "Not \"knows many frameworks\" — whichever shape the problem lands in, that is the shape it gets built and shipped in.",
+    "featuredEyebrow": "Selected work",
+    "featuredTitle": "Ten of them",
+    "featuredLead": "Every project sits in the shell it actually runs in — extensions in a browser frame, mini programs in a phone, workflows as the pipeline itself.",
+    "allWork": "See all {n} projects"
+  },
+  "work": {
+    "title": "Work",
+    "lead": "Browse by form factor. Every project sits in the shell it actually runs in.",
+    "filterAll": "All",
+    "filterByForm": "By form",
+    "filterByDomain": "By domain",
+    "filterByStack": "By stack",
+    "empty": "Nothing matches those filters.",
+    "clearFilters": "Clear filters"
+  },
+  "formFactor": {
+    "extension": "Browser Extension",
+    "website": "Website",
+    "web-app": "Web App",
+    "mini-program": "Mini Program",
+    "mobile-app": "Mobile App",
+    "desktop-tool": "Local Tool",
+    "cli": "Command Line",
+    "workflow": "Workflow",
+    "service": "Backend Service",
+    "explainer": "Interactive Explainer"
+  },
+  "status": {
+    "shipped": "Shipped",
+    "in-progress": "In progress",
+    "archived": "Archived"
+  },
+  "project": {
+    "overview": "Overview",
+    "metrics": "By the numbers",
+    "stack": "Built with",
+    "gallery": "Gallery",
+    "attribution": "Credits & upstream",
+    "next": "Next",
+    "previous": "Previous",
+    "backToWork": "Back to work",
+    "linkLive": "Live site",
+    "linkRepo": "Source",
+    "linkStore": "Store listing",
+    "linkDownload": "Download"
+  },
+  "footer": {
+    "rights": "Bruce Li",
+    "builtWith": "Built with Next.js and GSAP"
+  },
+  "system": {
+    "eyebrow": "How I ship",
+    "title": "How one person ships seventeen products",
+    "lead": "The answer isn't speed. It's splitting the work into verifiable steps, then making machines hold each one.",
+    "evidenceTitle": "Evidence",
+    "evidenceLead": "Every number below is checkable in the corresponding repository.",
+    "steps": [
+      {
+        "n": "01",
+        "title": "Write down what it must do",
+        "body": "Not a prompt — a specification. The 3,925-line single-file prototype behind the RSA platform is a spec: more precise than any PRD could be, because it runs. Wherever a spec stays vague, rework follows."
+      },
+      {
+        "n": "02",
+        "title": "Make machines hold the line",
+        "body": "Tender Guard's 158 tests, Lumina's 3,000 byte-verified audio files, the RSA platform's pixel-parity regression — none of these were added after the fact. Each defines what “done” means before the work starts."
+      },
+      {
+        "n": "03",
+        "title": "Ship until it is actually usable",
+        "body": "Mira went through 26 releases; SonaKey shipped 21 APKs. The distance between \"it runs\" and \"people can rely on it\" is exactly those version numbers."
+      }
+    ],
+    "closing": {
+      "title": "So where does the AI come in",
+      "body": [
+        "Every step. These products were written with models, and there is no reason to hide that — in 2026, shipping fast with AI is itself a scarce skill, and concealing it would be the suspicious move.",
+        "What is worth being precise about: AI does not change the order of those three steps. Leave the spec vague and the model guesses for you. Define no acceptance criteria and the model reports “done.” I learned both of these the expensive way on earlier projects.",
+        "What actually got faster is not typing — it is iteration. The loop from idea to working prototype shortened, so more bad ideas could be thrown away. The numbers above measure the ones that survived."
+      ]
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "About",
+    "contactTitle": "Contact",
+    "body": [
+      "The things I build don't share a shape: browser extensions, a WeChat mini program, an Android keyboard, a corporate site, creative workbenches, automation pipelines, a procurement compliance tool. It can look scattered.",
+      "They're the same job. Whichever shape a problem lands in is the shape it gets built in. Deciding whether an idea should be an extension or a mini program, a workbench or a command-line tool, is itself part of the work — and often matters more than the implementation.",
+      "I take on client work and my own projects. The first taught me what delivery means (nobody wants code; they want the thing solved). The second lets me try what no one would pay me to try."
+    ],
+    "contact": "If you'd like to talk, or want a live walkthrough of any of these, send me a note."
+  },
+  "notFound": {
+    "title": "Nothing here",
+    "lead": "That page doesn't exist, or it moved. The work index probably has what you're after.",
+    "cta": "Browse the work"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  }
+}

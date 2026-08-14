@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   设计令牌 — Tailwind v4 CSS-first 配置
+   注意：v4 不再有 tailwind.config.js。所有令牌在此声明，
+   自动生成 bg-* / text-* / border-* 工具类，透明度修饰符走 color-mix()。
+   ========================================================================== */
+
+@theme {
+  /* --- 表面 ---------------------------------------------------------------
+     整站深色。刻意保持中性偏暖，让 17 个作品截图（蓝/青/紫各异）
+     压在上面时不打架——站点是画框，作品才是画。                        */
+  --color-ink: #0a0a0c;
+  --color-surface: #131316;
+  --color-elevated: #1c1c21;
+  --color-line: #2a2a31;
+  --color-line-soft: #1f1f25;
+
+  /* --- 文字：暖骨白，非纯白，长文阅读不刺眼 --- */
+  --color-bone: #f4f1ea;
+  --color-ash: #a5a19a;
+  --color-mute: #6d6a64;
+
+  /* --- 强调色：琥珀。唯一彩色，克制使用 --- */
+  --color-amber: #e0a458;
+  --color-amber-dim: #8a6533;
+  --color-amber-glow: #ffc978;
+
+  /* --- 字体族 --- */
+  --font-display: var(--font-noto-serif-sc), Georgia, "Songti SC", serif;
+  --font-body: var(--font-noto-sans-sc), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  /* --- 流体字号阶梯 ---
+     --text-hero 是"巨大衬线中文标题"的载体，画廊叙事的命脉。 */
+  --text-hero: clamp(3.25rem, 13vw, 11rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-title: clamp(2.25rem, 6vw, 4.5rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+
+  --text-heading: clamp(1.5rem, 3vw, 2.25rem);
+  --text-heading--line-height: 1.2;
+
+  --text-lead: clamp(1.0625rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.65;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* --- 动效令牌 ---
+     全站只用这三条缓动。散着写 cubic-bezier 是动效失控的起点。 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --duration-fast: 220ms;
+  --duration-base: 460ms;
+  --duration-slow: 800ms;
+  --duration-glacial: 1400ms;
+}
+
+/* ==========================================================================
+   设备外框令牌 — 七种外框共用
+   这些值是"同一套设计语言"的物质基础：任何一个外框想改圆角/边框/投影，
+   必须改这里，从而强制七种形态保持家族相似。单独在组件里写死 = 破坏统一性。
+   ========================================================================== */
+
+@theme {
+  --radius-frame: 14px;
+  --radius-frame-inner: 8px;
+  --radius-frame-phone: 40px;
+  --radius-frame-phone-inner: 30px;
+}
+
+:root {
+  --frame-border-width: 1px;
+  --frame-border-color: color-mix(in oklab, var(--color-line) 100%, transparent);
+  --frame-chrome-bg: #17171b;
+  --frame-chrome-height: 34px;
+  --frame-bezel: #202027;
+  --frame-shadow:
+    0 1px 0 0 color-mix(in oklab, white 6%, transparent) inset,
+    0 24px 60px -20px rgb(0 0 0 / 0.75),
+    0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --frame-shadow-lifted:
+    0 1px 0 0 color-mix(in oklab, white 8%, transparent) inset,
+    0 44px 100px -28px rgb(0 0 0 / 0.85),
+    0 12px 32px -14px rgb(0 0 0 / 0.7);
+}
+
+/* ==========================================================================
+   基础层
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--color-line-soft);
+  }
+
+  html {
+    /* Lenis 接管滚动；此处禁用原生平滑滚动避免两者打架 */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-body);
+    font-feature-settings: "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-amber) 30%, transparent);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Lenis 要求：平滑滚动激活时的必要样式 */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   无障碍：减弱动态效果
+   全站统一降级点。任何新动画都不需要单独处理 reduced-motion——
+   位移/缩放在此被压平，只保留不透明度过渡。
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   工具
+   ========================================================================== */
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* 细网格背景，用于首屏与分区之间的呼吸区 */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line-soft) 1px, transparent 1px);
+  background-size: 72px 72px;
+}

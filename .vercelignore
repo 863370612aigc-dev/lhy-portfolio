@@ -1,0 +1,14 @@
+# 本地构建产物，Vercel 会在云端重新构建
+/.next/
+/node_modules/
+*.tsbuildinfo
+*.log
+
+# 补录的原始录屏（体积大；转码后的成品在 public/media 里，那个要上传）
+# 注意：必须用 / 开头锚定根目录，否则会误伤 public/ 下的同名目录——
+# 这条是 runningair-web 踩过的坑。
+/recordings/
+
+# 文档不参与构建
+/ADDING.md
+/RECORDING.md
