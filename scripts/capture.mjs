@@ -10,7 +10,6 @@
  *   node scripts/capture.mjs rsa-platform
  */
 
-import { spawn } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
