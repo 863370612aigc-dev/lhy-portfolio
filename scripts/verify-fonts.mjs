@@ -12,10 +12,10 @@
  * 数量，可能掩盖某一个 CJK 族的缺失。这里逐族断言。
  */
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const CHUNKS = ".next/static/chunks";
+const BUILD_DIR = ".next";
 
 /** 族名 → 最少 @font-face 条数。CJK 要求上百，拉丁族只需存在。 */
 const REQUIRED = [
@@ -24,16 +24,47 @@ const REQUIRED = [
   { family: "JetBrains Mono", min: 1, why: "等宽标签与数字" },
 ];
 
-if (!existsSync(CHUNKS)) {
-  console.error(`\n✗ 找不到 ${CHUNKS}，请先跑 npm run build\n`);
+if (!existsSync(BUILD_DIR)) {
+  console.error(`\n✗ 找不到 ${BUILD_DIR}，请先跑 npm run build\n`);
   process.exit(1);
 }
 
-// 把所有 CSS 产物拼起来一次扫描，避免依赖具体的 chunk 文件名
-const css = readdirSync(CHUNKS)
-  .filter((f) => f.endsWith(".css"))
-  .map((f) => readFileSync(join(CHUNKS, f), "utf8"))
-  .join("\n");
+/**
+ * 递归找出构建产物里的全部 CSS。
+ *
+ * 不要写死 `.next/static/chunks`——本地 Turbopack 和 Vercel 构建机的
+ * 产物布局不一致，写死路径会让这道校验在云端直接崩掉（实际踩过：
+ * 部署时报「找不到 .next/static/chunks」，构建失败）。
+ */
+const SKIP_DIRS = new Set([
+  "cache", // 构建缓存里可能留着上一次的产物
+  "dev", // 开发服务器产物（.next/dev）——本地跑过 npm run dev 就会有，
+  // 扫进来会让"生产构建缺字体"被误判为通过。实测过：
+  // 移走 .next/static 后校验仍然过，就是被它兜住了。
+]);
+
+function collectCss(dir, acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
+      collectCss(p, acc);
+    } else if (entry.name.endsWith(".css") && statSync(p).size > 0) {
+      acc.push(p);
+    }
+  }
+  return acc;
+}
+
+const files = collectCss(BUILD_DIR);
+
+if (files.length === 0) {
+  console.error(
+    `\n✗ 在 ${BUILD_DIR} 下没找到任何生产 CSS 产物。请先跑 npm run build。\n`,
+  );
+  process.exit(1);
+}
+const css = files.map((f) => readFileSync(f, "utf8")).join("\n");
 
 let failed = false;
 

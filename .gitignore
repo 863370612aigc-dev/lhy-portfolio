@@ -23,3 +23,6 @@ next-env.d.ts
 
 # 补录的原始录屏（走 encode:media 转码后进 public/media）
 /recordings/
+
+.vercel
+.env*
