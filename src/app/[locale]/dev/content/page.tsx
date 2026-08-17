@@ -37,8 +37,10 @@ export default async function ContentReportPage({
   setRequestLocale(locale);
 
   const needsEnglish = contentReport.filter((r) => !r.englishComplete);
-  const needsAssets = contentReport.filter((r) => !r.hasRealPoster);
-  const needsVideo = contentReport.filter((r) => r.needsVideo);
+  // 阻塞项：连一张真实主视觉都没有，卡片上只能显示占位图
+  const blocking = contentReport.filter((r) => r.needsPoster);
+  // 提升项：已有真实静图，补一段循环视频会更好，但不影响上线
+  const enhance = contentReport.filter((r) => r.hasRealPoster && r.needsVideo);
 
   return (
     <main className="min-h-screen px-6 py-16 md:px-12">
@@ -53,8 +55,8 @@ export default async function ContentReportPage({
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { n: needsEnglish.length, label: "待补英文文案" },
-            { n: needsAssets.length, label: "待替换占位主视觉" },
-            { n: needsVideo.length, label: "待补录屏" },
+            { n: blocking.length, label: "无主视觉 · 阻塞上线" },
+            { n: enhance.length, label: "有静图 · 可补录屏提升" },
           ].map((s) => (
             <div
               key={s.label}
@@ -93,13 +95,18 @@ export default async function ContentReportPage({
                     <td className="py-3">
                       <span className="flex flex-wrap gap-1.5">
                         <Cell ok={r.englishComplete} label="EN" />
-                        <Cell ok={r.hasRealPoster} label="主视觉" />
-                        {r.needsVideo ? (
-                          <Cell ok={r.hasVideo} label="录屏" />
-                        ) : (
+                        {/* 自绘图形态既不需要 poster 也不需要录屏，
+                            单独标注；有视频的直接标绿，不要因为
+                            "不需要补录" 就误标成自绘图。 */}
+                        {r.isDiagram ? (
                           <span className="inline-flex items-center rounded-full bg-elevated/50 px-2 py-0.5 text-[11px] text-mute/70">
-                            自绘图
+                            自绘图 · 无需素材
                           </span>
+                        ) : (
+                          <>
+                            <Cell ok={r.hasRealPoster} label="主视觉" />
+                            <Cell ok={r.hasVideo} label="录屏" />
+                          </>
                         )}
                       </span>
                     </td>

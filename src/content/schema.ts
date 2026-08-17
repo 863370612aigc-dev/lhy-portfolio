@@ -116,10 +116,14 @@ export interface ValidationReport {
   hasVideo: boolean;
   hasRealPoster: boolean;
   /**
-   * 是否需要录屏。工作流与后端服务形态渲染的是自绘图，
-   * 本来就没有屏可录——把它们算进待办会虚报工作量。
+   * 形态本身就是自绘图（工作流的节点图、后端服务的架构图）。
+   * 这类作品既不需要录屏，也不需要 poster——外框渲染的是图不是画面。
    */
+  isDiagram: boolean;
+  /** 仍需补录屏：不是自绘图，且尚无视频。 */
   needsVideo: boolean;
+  /** 仍需真实主视觉：不是自绘图，且 poster 还是占位图。 */
+  needsPoster: boolean;
 }
 
 export function validateProjects(projects: Project[]): ValidationReport[] {
@@ -185,6 +189,7 @@ export function validateProjects(projects: Project[]): ValidationReport[] {
       (p.formFactor === "workflow" && Boolean(p.media.graph)) ||
       (p.formFactor === "service" && Boolean(p.media.stages));
     const hasVideo = Boolean(p.media.hero.mp4 || p.media.hero.webm);
+    const hasRealPoster = !p.media.hero.poster.includes("/placeholder/");
 
     reports.push({
       slug: p.slug,
@@ -195,8 +200,10 @@ export function validateProjects(projects: Project[]): ValidationReport[] {
       metricCount: p.metrics.length,
       sectionCount: p.sections.length,
       hasVideo,
-      hasRealPoster: !p.media.hero.poster.includes("/placeholder/"),
+      hasRealPoster,
+      isDiagram,
       needsVideo: !isDiagram && !hasVideo,
+      needsPoster: !isDiagram && !hasRealPoster,
     });
   }
 
