@@ -2,10 +2,16 @@ import { ImageResponse } from "next/og";
 
 import { FORM_FACTORS } from "@/components/frames/types";
 import { projects } from "@/content/projects";
+import { routing } from "@/i18n/routing";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Bruce Li — Independent Developer, Any Form Factor";
+
+// 没有这个，OG 图会变成按需渲染的动态路由，整站就不是纯静态了
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 /**
  * 分享卡片。

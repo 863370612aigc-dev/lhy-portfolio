@@ -53,6 +53,17 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+/**
+ * 只有 generateStaticParams 列出的语言存在，其余一律 404。
+ *
+ * 默认值 true 会让 Next 为「未预生成的 locale」保留一个运行时兜底入口，
+ * 于是整段路由在部署产物里仍被登记为需要函数——而页面全是静态的，
+ * Vercel 打包时就会出现「找不到某条路由对应的 lambda」而构建失败。
+ *
+ * proxy.ts 本来就只放行 zh/en，这个兜底既用不上也不该存在。
+ */
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {
