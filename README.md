@@ -16,6 +16,7 @@ npm run dev
 | `npm run dev` | 开发服务器 |
 | `npm run build` | 生产构建（**含字体校验**，见下） |
 | `npm run new -- <slug> <形态> "<标题>"` | 新增作品，见 [ADDING.md](ADDING.md) |
+| `node scripts/capture.mjs` | 用 headless Chromium 采集浏览器类作品的截图/录像 |
 | `npm run probe:media` | 探明素材规格 + 提示外框裁切 |
 | `npm run encode:media` | 素材转码（ffmpeg）+ 预算校验 |
 | `npm run verify:fonts` | 单独跑字体校验 |
@@ -73,6 +74,7 @@ NEXT_PUBLIC_SITE_URL = https://你的域名
 
 ## 还差什么
 
-10 个作品的主视觉是占位图，需要补录屏 —— 清单和拍摄要求在
+7 个作品的主视觉仍是占位图，需要人工补录屏（其余已由 capture.mjs 自动采集，
+3 个自绘图形态无需素材）—— 清单和拍摄要求在
 [RECORDING.md](RECORDING.md)。`/zh/dev/content` 是内容体检页，
 一眼看清每个作品缺什么。
