@@ -99,6 +99,31 @@ export const ENTRIES = [
       "SonaKey/artifacts/v014-t9-typed.png",
     ],
   },
+  /* ---- 以下由 scripts/capture.mjs 用 headless Chromium 采集 ---- */
+  {
+    slug: "aether",
+    formFactor: "web-app",
+    video: {
+      src: "captured/aether/page.webm",
+      start: 1,
+      duration: 11,
+    },
+    poster: { src: "captured/aether/poster.png" },
+  },
+  {
+    slug: "tenderbot",
+    formFactor: "cli",
+    poster: { src: "captured/tenderbot/poster.png" },
+  },
+  {
+    slug: "rsa-platform",
+    formFactor: "web-app",
+    poster: { src: "captured/rsa-platform/poster.png" },
+    gallery: [
+      "captured/rsa-platform/gallery-1.png",
+      "captured/rsa-platform/gallery-2.png",
+    ],
+  },
   {
     slug: "img2threejs",
     formFactor: "web-app",
@@ -115,13 +140,10 @@ export const ENTRIES = [
  * 排序依据是「视觉冲击 ÷ 录制成本」。
  */
 export const PENDING = [
-  { slug: "aether", priority: 1, what: "六个 SVG 数字员工的呼吸/眨眼/打字/走动 + 楼层视图↔协作网络切换" },
   { slug: "lumina", priority: 2, what: "小程序四个 tab + Cosmos 3D 星河" },
-  { slug: "rsa-platform", priority: 3, what: "直接打开 prototype.html 截图（最快路径，几分钟的事）", stillOnly: true },
   { slug: "director-studio", priority: 4, what: "三种分镜视图 / 圣经编辑器 / 费用确认弹窗（前端 43410）" },
   { slug: "doubao-word", priority: 5, what: "分屏：豆包回答 → Ctrl+C → Word 粘贴保留排版" },
   { slug: "doubao-copy", priority: 5, what: "同上，突出「不用点按钮」" },
-  { slug: "tenderbot", priority: 6, what: "pytest -q 跑出 158 passed + gate 先红后绿" },
   { slug: "img2threejs", priority: 7, what: "Studio 界面 + Three.js 视口里可交互的成品模型" },
   { slug: "ba-quote", priority: 8, what: "Streamlit：上传 xlsx → 配 K 值 → 生成 → 下载" },
   { slug: "local-brain", priority: 9, what: "自建演示数据后截图（原资料 17GB 内部文档一律不碰）" },
@@ -133,7 +155,12 @@ export const PENDING = [
  */
 export const NO_ASSETS_NEEDED = ["morning-brief", "comfyui-aifs", "frameverse"];
 
-export const abs = (p) => join(WORKSPACE, p);
+/**
+ * 源路径解析：`captured/` 开头的走本仓库（headless 采集产物），
+ * 其余走工作区（各项目自带的素材）。
+ */
+export const abs = (p) =>
+  p.startsWith("captured/") ? join("recordings", p) : join(WORKSPACE, p);
 
 /** 命中禁令即抛错。任何读取源素材的地方都必须先过这一关。 */
 export function assertAllowed(path) {

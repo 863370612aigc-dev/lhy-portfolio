@@ -41,7 +41,12 @@ export const aether: Project = {
 
   frameLabel: "灵枢 AETHER",
 
-  media: { hero: { poster: "/media/placeholder/aether.svg" } },
+  media: {
+    hero: {
+      mp4: "/media/aether/hero.mp4",
+      poster: "/media/aether/poster.avif",
+    },
+  },
 
   sections: [
     {

@@ -46,7 +46,19 @@ export const rsaPlatform: Project = {
 
   frameLabel: "RSA 运维平台",
 
-  media: { hero: { poster: "/media/placeholder/rsa-platform.svg" } },
+  media: {
+    hero: { poster: "/media/rsa-platform/poster.avif" },
+    gallery: [
+      {
+        src: "/media/rsa-platform/gallery-1.avif",
+        caption: { zh: "告警中心", en: "Alarm centre" },
+      },
+      {
+        src: "/media/rsa-platform/gallery-2.avif",
+        caption: { zh: "维保工单", en: "Maintenance work orders" },
+      },
+    ],
+  },
 
   sections: [
     {

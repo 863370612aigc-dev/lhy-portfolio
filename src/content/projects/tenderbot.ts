@@ -14,14 +14,14 @@ export const tenderbot: Project = {
     en: "Turning disqualification risk into assertions CI can block on",
   },
   summary: {
-    zh: "一套投标文件的合规校验系统。日期写错、主体名称不一致、金额对不上、术语不合招标口径、漏盖章、缺附件——这些让整份标书作废的事，被写成了 158 个可以程序化捕捉的测试。回归测试直接对着原始招标 PDF 断言。",
-    en: "A compliance gate for bid documents. Wrong dates, inconsistent entity names, mismatched figures, off-spec terminology, missing seals, absent attachments — the mistakes that void an entire submission — are encoded as 158 programmatically catchable tests. Regression asserts directly against the original tender PDF.",
+    zh: "一套投标文件的合规校验系统。日期写错、主体名称不一致、金额对不上、术语不合招标口径、漏盖章、缺附件——这些让整份标书作废的事，被写成了 161 个可以程序化捕捉的测试。回归测试直接对着原始招标 PDF 断言。",
+    en: "A compliance gate for bid documents. Wrong dates, inconsistent entity names, mismatched figures, off-spec terminology, missing seals, absent attachments — the mistakes that void an entire submission — are encoded as 161 programmatically catchable tests. Regression asserts directly against the original tender PDF.",
   },
   domain: { zh: "招投标合规", en: "Procurement Compliance" },
   stack: ["Python", "pytest", "PDF 解析", "openpyxl", "python-docx", "确定性规则引擎"],
 
   metrics: [
-    { value: "158", label: { zh: "测试用例", en: "Test cases" } },
+    { value: "161", label: { zh: "测试用例", en: "Test cases" } },
     { value: "35", label: { zh: "否决投标风险项", en: "Disqualification risks" } },
     { value: "51", label: { zh: "技术参数响应条目", en: "Technical response items" } },
     { value: "17", label: { zh: "评分证据项（合计 100 分）", en: "Scoring evidence items" } },
@@ -39,7 +39,7 @@ export const tenderbot: Project = {
 
   frameLabel: "pytest",
 
-  media: { hero: { poster: "/media/placeholder/tenderbot.svg" } },
+  media: { hero: { poster: "/media/tenderbot/poster.avif" } },
 
   sections: [
     {
@@ -53,8 +53,8 @@ export const tenderbot: Project = {
         en: "Stop relying on another human read-through and encode every disqualifying rule as an assertion. Dates, entities, amounts, terminology, seals, attachments — each is an executable check. One command tells you whether it passes, and a non-zero exit code means it must not be submitted.",
       },
       result: {
-        zh: "158 个测试全部通过才允许提交。回归测试对着原始招标 PDF 的哈希断言，这一步通过说明基线没有漂移——招标方发补遗时，你会立刻知道哪些结论作废了。",
-        en: "All 158 must pass before submission. Regression asserts against a hash of the original tender PDF, so passing means the baseline hasn't drifted — and when the issuer publishes an addendum, you immediately know which conclusions are void.",
+        zh: "161 个测试全部通过才允许提交。回归测试对着原始招标 PDF 的哈希断言，这一步通过说明基线没有漂移——招标方发补遗时，你会立刻知道哪些结论作废了。",
+        en: "All 161 must pass before submission. Regression asserts against a hash of the original tender PDF, so passing means the baseline hasn't drifted — and when the issuer publishes an addendum, you immediately know which conclusions are void.",
       },
     },
     {
@@ -76,7 +76,7 @@ export const tenderbot: Project = {
       groups: [
         {
           name: { zh: "校验", en: "Validation" },
-          items: ["Python", "pytest（158 用例）", "确定性规则引擎", "PDF 哈希基线"],
+          items: ["Python", "pytest（161 用例）", "确定性规则引擎", "PDF 哈希基线"],
         },
         {
           name: { zh: "产出", en: "Deliverables" },
