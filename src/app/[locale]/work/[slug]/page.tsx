@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { pageMetadata } from "@/lib/metadata";
 import { ProjectMedia } from "@/components/media/ProjectMedia";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -27,10 +28,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   const l = locale as "zh" | "en";
-  return {
-    title: project.title[l],
-    description: project.summary[l],
-  };
+  return pageMetadata(locale, `/work/${slug}`, project.title[l], project.summary[l]);
 }
 
 const LINK_LABEL: Record<Exclude<LinkType, "none">, string> = {

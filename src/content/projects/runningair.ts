@@ -40,10 +40,6 @@ export const runningair: Project = {
 
   links: [
     { type: "live", url: "https://runningair-web.vercel.app" },
-    {
-      type: "repo",
-      url: "https://github.com/863370612aigc-dev/runningair-web",
-    },
   ],
 
   frameLabel: "runningair-web.vercel.app",

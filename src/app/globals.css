@@ -29,7 +29,7 @@
   /* --- 字体族 --- */
   --font-display: var(--font-noto-serif-sc), Georgia, "Songti SC", serif;
   --font-body: var(--font-noto-sans-sc), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --font-mono: var(--font-jetbrains), var(--font-noto-sans-sc), ui-monospace, "SF Mono", monospace;
 
   /* --- 流体字号阶梯 ---
      --text-hero 是"巨大衬线中文标题"的载体，画廊叙事的命脉。 */
