@@ -51,7 +51,7 @@ export function SplitHeading({
     void document.fonts.ready.then(() => {
       if (cancelled || !ref.current) return;
 
-      split = new SplitText(el, { type: "chars,lines", linesClass: "overflow-hidden" });
+      split = new SplitText(el, { type: "chars,words,lines", linesClass: "overflow-hidden" });
       gsap.set(el, { autoAlpha: 1 });
 
       tween = gsap.from(split.chars, {

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JetBrains_Mono, Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import { notFound } from "next/navigation";
 
+import { pageMetadata } from "@/lib/metadata";
 import { VideoOrchestrator } from "@/components/media/VideoOrchestrator";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { Footer } from "@/components/site/Footer";
@@ -74,17 +75,11 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `/${l}`]),
-      ),
-    },
+    ...pageMetadata(locale, "", t("title"), t("description")),
     title: {
       default: t("title"),
       template: `%s · ${t("shortTitle")}`,
     },
-    description: t("description"),
   };
 }
 
